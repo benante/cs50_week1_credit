@@ -13,15 +13,27 @@ int checkEveryOtherDigit(int num)
 
 int main(void)
 {
-    int num = 9;
-    int d = checkEveryOtherDigit(num);
 
-    // int lenght = 0;
-    // while (num != 0)
-    // {
-    //     num = num / 10;
-    //     lenght++;
-    //     printf("Yes\n");
-    // }
-    printf("%i\n", d);
+    long int creditCard = get_long("Number: ");
+    int loopCount = 0;
+    int sumDigits = 0;
+
+    while (creditCard != 0)
+    {
+        loopCount++;
+        int singleDigit = creditCard % 10;
+
+        if (loopCount % 2 == 0)
+        {
+            sumDigits = sumDigits + checkEveryOtherDigit(singleDigit);
+        }
+        else
+        {
+            sumDigits = sumDigits + singleDigit;
+        }
+
+        creditCard = creditCard / 10;
+    }
+
+    printf("%i", sumDigits);
 }
