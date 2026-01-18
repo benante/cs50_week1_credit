@@ -11,7 +11,8 @@ int main(void)
     long int creditCard = get_long("Number: ");
     long int cardSequence = creditCard;
 
-    // Loop through every single digit by dividing sequence by 10 and perform sumcheck
+    // Loop through every single digit, with the use of modulo operator % 10 to grab the last digit and perform sumcheck
+    // while updating the sequence with a division by 10
     int cardLength = 0;
     int sumDigits = 0;
 
