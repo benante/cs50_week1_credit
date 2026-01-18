@@ -1,6 +1,56 @@
 #include <cs50.h>
 #include <stdio.h>
 
+int checkEveryOtherDigit(int num);
+void checkTypeOfCard(int cardLength, int lastTwoDigits);
+
+int main(void)
+{
+
+    // Prompt user for card and make a copy
+    long int creditCard = get_long("Number: ");
+    long int cardSequence = creditCard;
+
+    // Loop through every single digit by dividing sequence by 10 and perform sumcheck
+    int cardLength = 0;
+    int sumDigits = 0;
+
+    while (cardSequence != 0)
+    {
+        cardLength++;
+        int singleDigit = cardSequence % 10;
+
+        // Use modulo of 2 to spot even numbers, hence every other digits
+        if (cardLength % 2 == 0)
+        {
+            sumDigits = sumDigits + checkEveryOtherDigit(singleDigit);
+        }
+        else
+        {
+            sumDigits = sumDigits + singleDigit;
+        }
+
+        cardSequence = cardSequence / 10;
+    }
+
+    // First check, if sumcheck is not equal to 0 ==> Invalid card
+    if (sumDigits % 10 != 0)
+    {
+        printf("INVALID\n");
+        return 0;
+    }
+
+    // If card is valid, get first two digits and define type of card
+    int firstTwoDigits;
+    for (int i = 0; i < cardLength - 2; i++)
+    {
+        creditCard = creditCard / 10;
+    }
+    firstTwoDigits = creditCard;
+
+    checkTypeOfCard(cardLength, firstTwoDigits);
+}
+
 int checkEveryOtherDigit(int num)
 {
     num = num * 2;
@@ -11,29 +61,22 @@ int checkEveryOtherDigit(int num)
     return num;
 }
 
-int main(void)
+void checkTypeOfCard(int cardLength, int lastTwoDigits)
 {
-
-    long int creditCard = get_long("Number: ");
-    int loopCount = 0;
-    int sumDigits = 0;
-
-    while (creditCard != 0)
+    if (cardLength == 16 && (lastTwoDigits >= 51 && lastTwoDigits <= 55))
     {
-        loopCount++;
-        int singleDigit = creditCard % 10;
-
-        if (loopCount % 2 == 0)
-        {
-            sumDigits = sumDigits + checkEveryOtherDigit(singleDigit);
-        }
-        else
-        {
-            sumDigits = sumDigits + singleDigit;
-        }
-
-        creditCard = creditCard / 10;
+        printf("MASTERCARD\n");
     }
-
-    printf("%i", sumDigits);
+    else if (cardLength == 15 && (lastTwoDigits == 34 || lastTwoDigits == 37))
+    {
+        printf("AMEX\n");
+    }
+    else if ((cardLength == 13 || cardLength == 16) && lastTwoDigits / 10 == 4)
+    {
+        printf("VISA\n");
+    }
+    else
+    {
+        printf("INVALID\n");
+    }
 }
